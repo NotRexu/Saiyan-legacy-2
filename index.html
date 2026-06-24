@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Son Goku — The Ultimate Saiyan Legacy</title>
+<meta name="description" content="An unofficial fan tribute to Son Goku — biography, transformations, battles, techniques and legacy. Fan project by REXU." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ 3D BACKGROUND FIGURE ============ -->
+<!-- Original stylized energy-warrior rig, built from primitive geometry — not a likeness of any
+     copyrighted character. Degrades gracefully (hides itself) if WebGL/Three.js is unavailable. -->
+<canvas id="goku3d-canvas" aria-hidden="true"></canvas>
+<div class="bg-scrim" aria-hidden="true"></div>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loading-screen" class="loading-screen">
+  <div class="loader-dragonball">
+    <div class="db-sphere">
+      <span class="db-star s1"></span>
+      <span class="db-star s2"></span>
+      <span class="db-star s3"></span>
+      <span class="db-star s4"></span>
+    </div>
+  </div>
+  <p class="loader-label">SCANNING POWER LEVEL <span id="loader-pct">0%</span></p>
+</div>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div id="scroll-progress" class="scroll-progress"></div>
+
+<!-- ============ AMBIENT FLOATING DRAGON BALLS ============ -->
+<div class="ambient-dragonballs" id="ambient-dragonballs" aria-hidden="true"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <span class="brand-kanji">孫悟空</span>
+      <span class="brand-word">GOKU</span>
+    </a>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#transformations">Forms</a>
+      <a href="#power-evolution">Power</a>
+      <a href="#achievements">Wins</a>
+      <a href="#battles">Battles</a>
+      <a href="#techniques">Skills</a>
+      <a href="#circle">Circle</a>
+      <a href="#stats">Stats</a>
+      <a href="#facts">Facts</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#quotes">Quotes</a>
+      <a href="#timeline">Timeline</a>
+    </nav>
+
+    <div class="nav-tools">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="site-search" type="text" placeholder="Search forms, battles, skills…" aria-label="Search site" autocomplete="off">
+        <div id="search-results" class="search-results"></div>
+      </div>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero">
+  <img id="hero-image" class="hero-portrait-img" src="images/hero/goku-hero.jpg" alt="" loading="eager" onerror="this.remove()">
+  <div class="hero-aura"></div>
+  <div class="hero-particles" id="hero-particles"></div>
+
+  <div class="hero-content">
+    <p class="eyebrow">EARTH'S GREATEST PROTECTOR · UNIVERSE 7</p>
+    <h1 class="hero-title">SON GOKU<span class="hero-title-sub">THE ULTIMATE SAIYAN</span></h1>
+    <p class="hero-subtitle">A Saiyan child sent across the stars, raised on Earth with no memory of his warrior blood — Goku grew from a curious, wild-hearted boy into the protector who has stood between his world and oblivion more times than anyone can count.</p>
+    <a href="#transformations" class="cta-button">
+      <span>Explore Transformations</span>
+      <span class="cta-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="hero-scouter" aria-hidden="true">
+    <div class="scouter-ring">
+      <span class="scouter-bracket tl"></span><span class="scouter-bracket tr"></span>
+      <span class="scouter-bracket bl"></span><span class="scouter-bracket br"></span>
+      <div class="scouter-readout">
+        <span class="scouter-label">POWER LEVEL</span>
+        <span class="scouter-value" id="hero-power-counter">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span></span>SCROLL</div>
+</section>
+
+<main>
+
+<!-- ============ 1. ABOUT ============ -->
+<section id="about" class="section">
+  <div class="section-head">
+    <span class="eyebrow">THE LEGEND</span>
+    <h2>About Goku</h2>
+    <p class="section-lede">Every legend starts somewhere. Goku's starts with a crashed pod, a curious tail, and a grandfather who loved him before he ever earned it.</p>
+  </div>
+
+  <div class="about-grid">
+    <article class="about-main glass">
+      <h3>Origin Story</h3>
+      <p>Goku was born <strong>Kakarot</strong> on Planet Vegeta, a low-class Saiyan warrior sent to Earth as an infant with a singular mission: clear the planet of intelligent life so Saiyan mercenaries could later sell it. It should have been simple. Instead, the pod-bound baby tumbled down a ravine and struck his head — an accident that erased his violent Saiyan instincts and, with them, his memory of why he'd come.</p>
+      <p>Found crying in the woods of Mt. Paozu, he was adopted by a kind martial artist, <strong>Son Gohan</strong>, who named him after himself and raised him with patience the boy's biological people never offered. Goku grew up isolated, strong beyond reason, and blissfully unaware that the planet he called home was meant to be his first conquest.</p>
+      <h3>Saiyan Heritage</h3>
+      <p>Goku is a full-blooded Saiyan, a near-extinct warrior race from Planet Vegeta defined by explosive combat growth: Saiyans who survive near-death experiences return stronger, and under a full moon, those with tails can transform into a rampaging Great Ape. Saiyan biology — paired with a Saiyan's compulsion to keep testing their limits — is the quiet engine behind almost everything Goku becomes.</p>
+      <h3>Personality</h3>
+      <p>Goku is famously good-natured, almost recklessly trusting, and motivated less by glory than by the pure joy of a worthy fight. He forgives enemies the moment they stop swinging, often to his family's frustration, and he values a strong opponent more than an easy victory. He's also notoriously oblivious to social norms, money, and his own fame — to Goku, status has never mattered nearly as much as the next sparring partner who might finally push him past his limit.</p>
+    </article>
+
+    <div class="about-side">
+      <div class="info-card glass">
+        <h4>Family</h4>
+        <ul>
+          <li><strong>Bardock</strong> — biological father, a Saiyan soldier</li>
+          <li><strong>Grandpa Gohan</strong> — adoptive grandfather who raised him</li>
+          <li><strong>Chi-Chi</strong> — wife, met during his childhood adventures</li>
+          <li><strong>Gohan</strong> — eldest son, scholarly and powerful</li>
+          <li><strong>Goten</strong> — youngest son, near-identical to young Goku</li>
+          <li><strong>Raditz</strong> — biological older brother</li>
+        </ul>
+      </div>
+      <div class="info-card glass">
+        <h4>Masters &amp; Mentors</h4>
+        <ul>
+          <li><strong>Grandpa Gohan</strong> — first martial arts lessons</li>
+          <li><strong>Master Roshi</strong> — formal training, the Kamehameha</li>
+          <li><strong>King Kai</strong> — Kaioken and Spirit Bomb, Other World training</li>
+          <li><strong>Whis</strong> — godly ki control and Ultra Instinct guidance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. TRANSFORMATIONS ============ -->
+<section id="transformations" class="section">
+  <div class="section-head">
+    <span class="eyebrow">FORM DATABASE · 12 RECORDED TRANSFORMATIONS</span>
+    <h2>Complete Transformation Timeline</h2>
+    <p class="section-lede">From an uncontrollable rampaging beast to a state so refined it requires no anger at all — every recorded leap in Goku's power.</p>
+  </div>
+
+  <div class="compare-tool glass" id="compare-tool">
+    <h3>Transformation Comparison Tool</h3>
+    <div class="compare-controls">
+      <select id="compare-a" aria-label="Select first form"></select>
+      <span class="compare-vs">VS</span>
+      <select id="compare-b" aria-label="Select second form"></select>
+    </div>
+    <div class="compare-result" id="compare-result"></div>
+  </div>
+
+  <div id="transformations-grid" class="grid-transform"></div>
+</section>
+
+<!-- ============ 3. POWER EVOLUTION ============ -->
+<section id="power-evolution" class="section">
+  <div class="section-head">
+    <span class="eyebrow">POWER EVOLUTION</span>
+    <h2>Growth Across the Eras</h2>
+    <p class="section-lede">Goku's strength was never meant to plateau. Select an era to see how far he climbed.</p>
+  </div>
+
+  <div class="era-tabs" id="era-tabs"></div>
+  <div id="era-panel" class="era-panel glass"></div>
+</section>
+
+<!-- ============ 4. ACHIEVEMENTS ============ -->
+<section id="achievements" class="section">
+  <div class="section-head">
+    <span class="eyebrow">ACHIEVEMENT LOG</span>
+    <h2>Greatest Achievements</h2>
+    <p class="section-lede">A record of the moments Goku tipped the scales for an entire universe.</p>
+  </div>
+  <div id="achievements-grid" class="grid-achievements"></div>
+</section>
+
+<!-- ============ 5. BATTLES ============ -->
+<section id="battles" class="section">
+  <div class="section-head">
+    <span class="eyebrow">BATTLE ARCHIVE</span>
+    <h2>Major Battles</h2>
+    <p class="section-lede">Seven fights that defined Goku — and reshaped the universe around him.</p>
+  </div>
+  <div id="battles-grid" class="grid-battles"></div>
+</section>
+
+<!-- ============ 6. TECHNIQUES ============ -->
+<section id="techniques" class="section">
+  <div class="section-head">
+    <span class="eyebrow">TECHNIQUE DATABASE</span>
+    <h2>Techniques &amp; Abilities</h2>
+    <p class="section-lede">The signature moves behind every era of Goku's fighting style.</p>
+  </div>
+  <div id="techniques-grid" class="grid-techniques"></div>
+</section>
+
+<!-- ============ 7. CIRCLE ============ -->
+<section id="circle" class="section">
+  <div class="section-head">
+    <span class="eyebrow">ALLIES, RIVALS &amp; FAMILY</span>
+    <h2>Friends, Rivals &amp; Family</h2>
+    <p class="section-lede">No one becomes a legend alone. These are the people who shaped Goku's path.</p>
+  </div>
+  <div id="circle-grid" class="grid-circle"></div>
+</section>
+
+<!-- ============ 8. STATS ============ -->
+<section id="stats" class="section">
+  <div class="section-head">
+    <span class="eyebrow">SCOUTER READOUT</span>
+    <h2>Statistics Dashboard</h2>
+    <p class="section-lede">The vitals behind the legend, as best as any scouter could ever measure him.</p>
+  </div>
+  <div class="stats-panel glass" id="stats-panel"></div>
+</section>
+
+<!-- ============ 9. FACTS ============ -->
+<section id="facts" class="section">
+  <div class="section-head">
+    <span class="eyebrow">DID YOU KNOW</span>
+    <h2>Fun Facts</h2>
+    <p class="section-lede">Twenty-five small details that make the legend feel human.</p>
+  </div>
+  <div class="accordion" id="facts-accordion"></div>
+</section>
+
+<!-- ============ 10. GALLERY ============ -->
+<section id="gallery" class="section">
+  <div class="section-head">
+    <span class="eyebrow">VISUAL ARCHIVE</span>
+    <h2>Aura Gallery</h2>
+    <p class="section-lede">Original aura-art tiles representing iconic moments — tap any tile to expand.</p>
+  </div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+
+<!-- ============ 11. QUOTES ============ -->
+<section id="quotes" class="section">
+  <div class="section-head">
+    <span class="eyebrow">WORDS TO LIVE BY</span>
+    <h2>Quotes &amp; Philosophy</h2>
+    <p class="section-lede">The outlook behind the fighter, paraphrased in spirit from the series.</p>
+  </div>
+  <div class="quotes-grid" id="quotes-grid"></div>
+</section>
+
+<!-- ============ 12. TIMELINE ============ -->
+<section id="timeline" class="section">
+  <div class="section-head">
+    <span class="eyebrow">DRAGON BALL WORLD TIMELINE</span>
+    <h2>A Chronological Record</h2>
+    <p class="section-lede">The major sagas, in order, from a crash-landed pod to a tournament between universes.</p>
+  </div>
+  <div class="timeline-rail" id="timeline-rail"></div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-kanji">孫悟空</span>
+      <span class="brand-word">GOKU</span>
+      <p>Created by <strong>REXU</strong></p>
+    </div>
+    <p class="footer-disclaimer">This is an unofficial, non-commercial fan tribute. Dragon Ball, Son Goku, and all related characters and imagery are the property of Akira Toriyama, Toei Animation, Shueisha, and Bird Studio. No copyright infringement intended.</p>
+    <div class="footer-social" aria-label="Social links">
+      <a href="#" aria-label="Twitter / X">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.6l-5.2-6.8L5.1 22H2l8.1-9.3L1.5 2h6.8l4.7 6.2L18.9 2Zm-2.3 18h1.8L7.5 4H5.6l11 16Z"/></svg>
+      </a>
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a href="#" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M22 12s0-3.2-.4-4.7c-.3-.9-1-1.6-1.9-1.8C18 5 12 5 12 5s-6 0-7.7.5c-.9.2-1.6.9-1.9 1.8C2 8.8 2 12 2 12s0 3.2.4 4.7c.3.9 1 1.6 1.9 1.8C6 19 12 19 12 19s6 0 7.7-.5c.9-.2 1.6-.9 1.9-1.8.4-1.5.4-4.7.4-4.7ZM10 15V9l5.2 3-5.2 3Z"/></svg>
+      </a>
+      <a href="#" aria-label="Discord">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.3 5.4A17.6 17.6 0 0 0 16 4l-.3.6a14 14 0 0 1 3.6 1.3 13.6 13.6 0 0 0-11.1 0A14 14 0 0 1 11.8 4L11.5 4a17.6 17.6 0 0 0-4.3 1.4C4.9 8.7 4.2 12 4.5 15.2a14.6 14.6 0 0 0 4.3 2.2l.7-1.2a9.6 9.6 0 0 1-1.5-.7l.4-.3a11 11 0 0 0 9.2 0l.4.3a9.6 9.6 0 0 1-1.5.7l.7 1.2a14.6 14.6 0 0 0 4.3-2.2c.4-3.6-.5-6.9-2.2-9.8ZM9.7 13.3c-.7 0-1.3-.7-1.3-1.5s.6-1.5 1.3-1.5 1.3.7 1.3 1.5-.6 1.5-1.3 1.5Zm4.6 0c-.7 0-1.3-.7-1.3-1.5s.6-1.5 1.3-1.5 1.3.7 1.3 1.5-.6 1.5-1.3 1.5Z"/></svg>
+      </a>
+    </div>
+    <p class="footer-copy">© 2026 REXU — Fan Project. Not affiliated with Toei Animation, Shueisha, or Bird Studio.</p>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+  <div class="lightbox-content" id="lightbox-content"></div>
+</div>
+
+<!-- ============ BACK TO TOP ============ -->
+<button id="back-to-top" class="back-to-top" aria-label="Back to top">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="goku3d.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
